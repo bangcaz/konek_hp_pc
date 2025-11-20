@@ -1,0 +1,122 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #e8edf2;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    width: 560px;
+    margin: 20px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+    margin-top: 0;
+    text-align: center;
+    color: #333;
+}
+
+.form-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    width: 90px;
+    margin-right: 10px;
+}
+
+.form-group input {
+    flex: 1;
+}
+
+input[type="text"],
+input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.button-group {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+button {
+    width: 48%;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+/* Tombol biru umum (dipakai login, menu, daftar karyawan) */
+.btnBlue {
+    background: #2c89ff;
+    color: white;
+}
+
+.btnBlue:hover {
+    background: #166fe0;
+}
+
+/* Tombol Batal (khusus input karyawan) */
+#btnBatal {
+    background: #ccc;
+}
+
+#btnBatal:hover {
+    background: #b3b3b3;
+}
+
+/* Tombol Simpan dan Login */
+#btnSimpan, #btnLogin {
+    background: #2c89ff;
+    color: white;
+}
+
+#btnSimpan:hover,
+#btnLogin:hover {
+    background: #166fe0;
+}
+
+/* ===== RESPONSIF UNTUK HP ===== */
+@media (max-width: 480px) {
+    .container {
+        width: 95%; /* Container menyesuaikan layar HP */
+        padding: 15px;
+    }
+
+    .form-group {
+        flex-direction: column; /* Label & input jadi vertikal */
+        align-items: stretch;
+    }
+
+    .form-group label {
+        width: 100%;
+        margin-bottom: 5px;
+    }
+
+    button {
+        width: 100%;
+        margin: 5px 0;
+        font-size: 14px;
+        padding: 8px;
+    }
+
+    .button-group {
+        flex-direction: column;
+        margin-top: 15px;
+    }
+}

@@ -1,0 +1,12 @@
+# Folder yang tidak perlu masuk GitHub
+node_modules/
+npm-debug.log
+.env
+.DS_Store
+
+# Log
+logs/
+*.log
+
+# Backup / cache Windows
+Thumbs.db

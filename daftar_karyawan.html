@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Penting -->
+
+    <title>Daftar Karyawan</title>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+    <div class="container">
+        <h2>Daftar Karyawan</h2>
+
+        <!-- CARI DATA -->
+        <div class="form-group">
+            <label for="cari">Cari</label>
+            <input type="text" id="cari" placeholder="Cari nama karyawan..." autocomplete="off">
+        </div>
+
+        <!-- TABEL -->
+        <table id="tblKaryawan" border="1" width="100%" 
+               style="border-collapse: collapse; margin-top:20px;">
+            <thead>
+                <tr style="background:#ddd;">
+                    <th style="padding:8px;">ID</th>
+                    <th style="padding:8px;">Nama</th>
+                    <th style="padding:8px;">Alamat</th>
+                    <th style="padding:8px;">Telepon</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+
+        <!-- TOMBOL -->
+        <div class="button-group" style="margin-top:25px;">
+            <button id="btnCetak" class="btnBlue">Cetak</button>
+            <button id="btnBatal" class="btnBlue">Batal</button>
+        </div>
+    </div>
+
+    <script>
+        const tblBody = document.querySelector("#tblKaryawan tbody");
+        const inputCari = document.getElementById("cari");
+
+        // LOAD DATA AWAL
+        function loadKaryawan(q = "") {
+           // "http://192.168.100.85:3000/
+          /*   fetch(`http://localhost:3000/api/karyawan?q=${q}`)
+ */            fetch(`http://192.168.100.85:3000/api/karyawan?q=${q}`)
+                .then(res => res.json())
+                .then(data => {
+                    tblBody.innerHTML = "";
+                    data.data.forEach(row => {
+                        tblBody.innerHTML += `
+                            <tr>
+                                <td style="padding:6px;">${row.id}</td>
+                                <td style="padding:6px;">${row.nama}</td>
+                                <td style="padding:6px;">${row.alamat}</td>
+                                <td style="padding:6px;">${row.telepon}</td>
+                            </tr>
+                        `;
+                    });
+                });
+        }
+
+        // FILTER SAAT KETIK
+        inputCari.addEventListener("keyup", function() {
+            loadKaryawan(this.value);
+        });
+
+        // CETAK
+        document.getElementById("btnCetak").addEventListener("click", () => {
+            window.print();
+        });
+
+        // BATAL → kembali ke menu utama
+        document.getElementById("btnBatal").addEventListener("click", () => {
+            window.location.href = "menu.html";
+        });
+
+        // LOAD AWAL
+        loadKaryawan();
+    </script>
+
+</body>
+</html>
